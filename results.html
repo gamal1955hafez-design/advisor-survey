@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d2b4e">
+<title>نتائج استبيان المرشد الأكاديمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2b4e;--navy2:#164a7a;--gold:#c9a227;--cream:#f6f3ea;--ink:#1d2733;--muted:#5d6b7a;--line:#e2ddd0;--ok:#1e7a37;--red:#a5261f}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 0;border-bottom:4px solid var(--gold)}
+header .kicker{font-size:12.5px;opacity:.85}
+header h1{font-size:19px;margin:2px 0 0;font-weight:900}
+main{padding:18px 0 50px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px;box-shadow:0 4px 18px rgba(13,43,78,.05)}
+.card h2{font-size:17px;color:var(--navy);margin:0 0 4px;font-weight:900}
+.card p.lead{margin:0 0 14px;color:var(--muted);font-size:14px}
+.gate form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.gate label{display:block;font-weight:700;color:var(--navy);font-size:14px;margin-bottom:6px}
+.gate input{flex:1 1 240px;min-width:200px;font:inherit;font-size:16px;padding:11px 13px;border:1px solid #c9d2dd;border-radius:11px}
+.btn{appearance:none;border:0;border-radius:11px;background:var(--navy);color:#fff;font:inherit;font-weight:900;font-size:15px;padding:11px 22px;min-height:46px;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.alt{background:var(--gold);color:#2a2205}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid #c9d2dd}
+.msg{color:var(--red);font-weight:700;font-size:14px;margin:12px 0 0;min-height:20px}
+.hint{font-size:13px;color:var(--muted);margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#f7f9fc;border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.kpi .k{font-size:12.5px;color:var(--muted);font-weight:600}
+.kpi .v{font-size:24px;font-weight:900;color:var(--navy);line-height:1.3}
+.kpi .v small{font-size:13px;font-weight:600;color:var(--muted)}
+.axis{display:grid;grid-template-columns:1fr 54px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #eef1f4}
+.axis:first-child{border-top:0}
+.axis .t{font-size:14px}
+.axis .track{height:9px;background:#eef1f4;border-radius:6px;margin-top:6px;overflow:hidden}
+.axis .fill{height:100%;background:linear-gradient(90deg,var(--navy2),var(--navy));border-radius:6px}
+.axis .n{font-size:16px;font-weight:900;color:var(--navy);text-align:center}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:#f4f7fa;color:var(--navy);font-weight:900;font-size:13px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num{font-weight:700;color:var(--navy);white-space:nowrap}
+.qa{border-top:1px solid #eef1f4;padding:11px 0}
+.qa:first-child{border-top:0}
+.qa .qh{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.qa .qb{font-size:14px;background:#f9fafc;border:1px solid #eef1f4;border-radius:10px;padding:8px 11px;white-space:pre-wrap;word-break:break-word}
+.qa .meta{font-size:11.5px;color:var(--muted);margin-top:4px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.del{background:none;border:0;color:var(--red);cursor:pointer;font:inherit;font-weight:700;padding:0}
+.empty{color:var(--muted);font-size:14px;padding:8px 0}
+@media(max-width:600px){
+  .card{padding:15px}
+  header h1{font-size:17px}
+  table{font-size:13px}
+  th,td{padding:8px 9px}
+  .kpi .v{font-size:21px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">كلية علوم الرياضة · جامعة طنطا</div>
+  <h1>نتائج استبيان تقييم المرشد الأكاديمي</h1>
+</div></header>
+
+<main>
+<div class="wrap">
+
+  <section class="card gate" id="gate">
+    <h2>صفحة النتائج</h2>
+    <p class="lead">هذه الصفحة للعرض الخاص فقط. أدخل كلمة السر لعرض ملخص الردود.</p>
+    <form id="gf" autocomplete="off">
+      <div style="flex:1 1 240px">
+        <label for="pw">كلمة السر</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn" type="submit" id="gbtn">عرض النتائج</button>
+    </form>
+    <p class="msg" id="gmsg"></p>
+    <p class="hint">لا تُعرض أي نتيجة قبل إدخال كلمة السر، والصفحة غير مفهرسة في محركات البحث.</p>
+  </section>
+
+  <div id="out" hidden>
+    <section class="card">
+      <h2>ملخص عام</h2>
+      <div class="kpis" id="kpis"></div>
+      <div class="tabs">
+        <button class="btn alt" id="csv" type="button">تنزيل CSV</button>
+        <button class="btn ghost" id="refresh" type="button">تحديث</button>
+        <button class="btn ghost" id="logout" type="button">خروج</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>المتوسط لكل محور</h2>
+      <p class="lead">المقياس من ١ إلى ٥، والأعلى أفضل.</p>
+      <div id="axes"></div>
+    </section>
+
+    <section class="card">
+      <h2>المتوسط لكل عبارة</h2>
+      <div class="tblwrap"><table><thead><tr>
+        <th>#</th><th>العبارة</th><th>المتوسط</th><th>عدد الإجابات</th>
+        <th>موافق بشدة</th><th>موافق</th><th>محايد</th><th>غير موافق</th><th>غير موافق بشدة</th>
+      </tr></thead><tbody id="items"></tbody></table></div>
+    </section>
+
+    <section class="card">
+      <h2>التقييم العام</h2>
+      <div class="tblwrap"><table><thead><tr><th>التقدير</th><th>العدد</th><th>النسبة</th></tr></thead><tbody id="ovrow"></tbody></table></div>
+    </section>
+
+    <section class="card">
+      <h2>الردود المفتوحة</h2>
+      <div id="opens"></div>
+    </section>
+
+    <section class="card">
+      <h2>كل الردود</h2>
+      <p class="lead">الردود بدون أي بيانات تدل على الطالب. يمكن حذف أي رد.</p>
+      <div class="tblwrap"><table><thead><tr>
+        <th>#</th><th>التاريخ</th><th>السنة الدراسية</th><th>القسم</th><th>المرشد</th><th>التقييم العام</th><th></th>
+      </tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+  </div>
+
+</div>
+</main>
+
+<script src="survey.js"></script>
+<script>
+(function () {
+  var SB = 'https://qsaygcxbxpznyylhmdou.supabase.co';
+  var KEY = 'sb_publishable_6VuUvs-uAh1dORIwG9-5zg_hvZiLcgw';
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  var PW = '', ROWS = [];
+
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
+  function dec(x) { return ar(x.toFixed(1)).replace('.', '٫'); }
+  function fmt(t) {
+    if (!t) return '—';
+    var d = new Date(t);
+    return ar(d.getFullYear()) + '/' + ar(('0' + (d.getMonth() + 1)).slice(-2)) + '/' + ar(('0' + d.getDate()).slice(-2)) +
+           ' · ' + ar(('0' + d.getHours()).slice(-2)) + ':' + ar(('0' + d.getMinutes()).slice(-2));
+  }
+  function rpc(fn, args) {
+    return fetch(SB + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(args || {})
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null; try { j = JSON.parse(t); } catch (e) {}
+        if (!r.ok) { var err = new Error((j && j.message) || t || 'error'); err.status = r.status; throw err; }
+        return j;
+      });
+    });
+  }
+
+  function avgOf(vals) {
+    if (!vals.length) return 0;
+    var s = 0; vals.forEach(function (v) { s += v; });
+    return s / vals.length;
+  }
+
+  function render() {
+    var total = ROWS.length;
+    var allAns = [];
+    ROWS.forEach(function (r) {
+      SURVEY.all.forEach(function (it) { var v = r.answers && r.answers[it.k]; if (v) allAns.push(+v); });
+    });
+    var ovs = ROWS.map(function (r) { return +r.overall; }).filter(function (v) { return v >= 1 && v <= 5; });
+
+    // KPIs
+    var kp = document.getElementById('kpis');
+    kp.innerHTML = '';
+    function kpi(k, v, s) { kp.appendChild(Object.assign(document.createElement('div'), { className: 'kpi', innerHTML: '<div class="k">' + k + '</div><div class="v">' + v + (s ? ' <small>' + s + '</small>' : '') + '</div>' })); }
+    kpi('عدد الردود', ar(total));
+    kpi('متوسط العبارات', total ? dec(avgOf(allAns)) : '—', 'من ٥');
+    kpi('متوسط التقييم العام', ovs.length ? dec(avgOf(ovs)) : '—', 'من ٥');
+    kpi('نسبة الرضا', ovs.length ? ar(Math.round(100 * ovs.filter(function (v) { return v >= 4; }).length / ovs.length)) + '٪' : '—', 'جيد فأعلى');
+
+    // axes
+    var ax = document.getElementById('axes');
+    ax.innerHTML = '';
+    SURVEY.axes.forEach(function (a) {
+      var vals = [];
+      a.items.forEach(function (it) { ROWS.forEach(function (r) { var v = r.answers && r.answers[it.k]; if (v) vals.push(+v); }); });
+      var m = avgOf(vals);
+      var row = document.createElement('div');
+      row.className = 'axis';
+      row.innerHTML = '<div><div class="t">' + esc(a.title) + '</div><div class="track"><div class="fill" style="width:' + (m ? (m / 5 * 100) : 0) + '%"></div></div></div><div class="n">' + (vals.length ? dec(m) : '—') + '</div>';
+      ax.appendChild(row);
+    });
+
+    // items
+    var ib = document.getElementById('items');
+    ib.innerHTML = '';
+    var n = 0;
+    SURVEY.all.forEach(function (it) {
+      n++;
+      var vals = []; var dist = { 5:0, 4:0, 3:0, 2:0, 1:0 };
+      ROWS.forEach(function (r) { var v = r.answers && r.answers[it.k]; if (v) { vals.push(+v); dist[+v] = (dist[+v] || 0) + 1; } });
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td class="num">' + ar(n) + '</td><td>' + esc(it.t) + '</td><td class="num">' + (vals.length ? dec(avgOf(vals)) : '—') + '</td><td class="num">' + ar(vals.length) + '</td>' +
+        [5,4,3,2,1].map(function (k) { return '<td class="num">' + ar(dist[k]) + '</td>'; }).join('');
+      ib.appendChild(tr);
+    });
+
+    // overall distribution
+    var ob = document.getElementById('ovrow');
+    ob.innerHTML = '';
+    SURVEY.overall.forEach(function (s) {
+      var c = ovs.filter(function (v) { return v === s.v; }).length;
+      var pct = ovs.length ? Math.round(100 * c / ovs.length) : 0;
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + esc(s.label) + '</td><td class="num">' + ar(c) + '</td><td class="num">' + ar(pct) + '٪</td>';
+      ob.appendChild(tr);
+    });
+
+    // open answers
+    var op = document.getElementById('opens');
+    op.innerHTML = '';
+    var anyOpen = false;
+    SURVEY.opens.forEach(function (o) {
+      var items = ROWS.filter(function (r) { return r[o.k] && String(r[o.k]).trim(); });
+      if (!items.length) return;
+      anyOpen = true;
+      var head = document.createElement('h3');
+      head.style.cssText = 'font-size:14px;color:#0d2b4e;margin:14px 0 6px';
+      head.textContent = o.t + ' (' + ar(items.length) + ')';
+      op.appendChild(head);
+      items.forEach(function (r) {
+        var d = document.createElement('div');
+        d.className = 'qa';
+        d.innerHTML = '<div class="qb">' + esc(r[o.k]) + '</div><div class="meta">' + esc(r.study_year || '') + (r.dept ? ' · ' + esc(r.dept) : '') + ' · ' + fmt(r.created_at) + '</div>';
+        op.appendChild(d);
+      });
+    });
+    if (!anyOpen) op.innerHTML = '<div class="empty">لا توجد ردود مفتوحة بعد.</div>';
+
+    // rows
+    var rb = document.getElementById('rows');
+    rb.innerHTML = '';
+    if (!ROWS.length) {
+      rb.innerHTML = '<tr><td colspan="7" class="empty">لا توجد ردود بعد.</td></tr>';
+    }
+    ROWS.forEach(function (r, i) {
+      var ovl = (SURVEY.overall.filter(function (s) { return s.v === +r.overall; })[0] || {}).label || '';
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td class="num">' + ar(i + 1) + '</td><td>' + fmt(r.created_at) + '</td><td>' + esc(r.study_year || '') + '</td><td>' + esc(r.dept || '') + '</td><td>' + esc(r.advisor || '—') + '</td><td>' + esc(ovl) + '</td><td><button class="del" data-id="' + r.id + '" type="button">حذف</button></td>';
+      rb.appendChild(tr);
+    });
+    rb.querySelectorAll('.del').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!confirm('حذف هذا الرد نهائيًا؟')) return;
+        rpc('adv_delete', { p_pass: PW, p_id: +b.getAttribute('data-id') }).then(load).catch(function () { alert('تعذر الحذف.'); });
+      });
+    });
+  }
+
+  function load() {
+    document.getElementById('gmsg').textContent = '';
+    return rpc('adv_list', { p_pass: PW }).then(function (rows) {
+      ROWS = rows || [];
+      document.getElementById('gate').hidden = true;
+      document.getElementById('out').hidden = false;
+      render();
+    }).catch(function (e) {
+      var g = document.getElementById('gmsg');
+      if (e.status === 404) g.textContent = 'الصفحة غير جاهزة بعد، حاول لاحقًا.';
+      else if (/denied/.test(e.message)) g.textContent = 'كلمة السر غير صحيحة.';
+      else g.textContent = 'تعذر التحميل. حاول مرة أخرى.';
+      throw e;
+    });
+  }
+
+  document.getElementById('gf').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = document.getElementById('pw').value;
+    if (!v) return;
+    PW = v;
+    var b = document.getElementById('gbtn');
+    b.disabled = true; b.textContent = 'جارٍ التحميل…';
+    load().catch(function () {}).then(function () { b.disabled = false; b.textContent = 'عرض النتائج'; });
+  });
+
+  document.getElementById('refresh').addEventListener('click', function () { load().catch(function () {}); });
+  document.getElementById('logout').addEventListener('click', function () {
+    PW = ''; ROWS = [];
+    document.getElementById('pw').value = '';
+    document.getElementById('out').hidden = true;
+    document.getElementById('gate').hidden = false;
+    document.getElementById('gmsg').textContent = '';
+  });
+
+  document.getElementById('csv').addEventListener('click', function () {
+    var cols = ['التاريخ', 'السنة الدراسية', 'القسم', 'المرشد', 'التقييم العام'];
+    SURVEY.all.forEach(function (it, i) { cols.push('س' + (i + 1) + ': ' + it.t); });
+    SURVEY.opens.forEach(function (o) { cols.push(o.t); });
+    var lines = [cols.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(',')];
+    ROWS.forEach(function (r) {
+      var row = [fmt(r.created_at), r.study_year || '', r.dept || '', r.advisor || '', r.overall];
+      SURVEY.all.forEach(function (it) { row.push((r.answers && r.answers[it.k]) || ''); });
+      SURVEY.opens.forEach(function (o) { row.push(r[o.k] || ''); });
+      lines.push(row.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(','));
+    });
+    var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'نتائج-استبيان-المرشد.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+})();
+</script>
+</body>
+</html>
