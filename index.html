@@ -29,6 +29,7 @@ main{padding:18px 0 96px}
 .intro p{margin:0 0 10px;font-size:14.5px;color:#2b3a49}
 .intro p:last-child{margin-bottom:0}
 .intro .note{background:#fbf7ea;border:1px solid #efe3bd;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#6b5410}
+.warn{background:#fdf4f3;border:1px solid #f0d3cf;border-radius:11px;padding:9px 12px;font-size:13px;color:#8a2f27;margin:0 0 14px}
 label.fld{display:block;margin:0 0 14px}
 label.fld > span.lbl{display:block;font-weight:700;color:var(--navy);font-size:14px;margin-bottom:6px}
 label.fld .opt{font-weight:400;color:var(--muted);font-size:12.5px}
@@ -89,7 +90,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:0 0 26px}
 <div class="wrap">
   <section class="card intro">
     <p>يهدف هذا الاستبيان إلى معرفة رأيك في الإرشاد الأكاديمي الذي تحصل عليه، من أجل تحسينه لصالحك ولصالح زملائك.</p>
-    <p class="note">الاستبيان بدون اسم: لا نطلب اسمك ولا أي بيانات تدل عليك، والنتائج تُستخدم في تحسين الإرشاد الأكاديمي فقط.</p>
+    <p class="note">الاستبيان لا يطلب اسمك ولا بريدك الإلكتروني. الإجابات تُسجَّل مع السنة الدراسية والقسم ووقت الإرسال، والنتائج تُستخدم في تحسين الإرشاد الأكاديمي فقط.</p>
   </section>
 
   <form id="f" novalidate>
@@ -123,6 +124,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:0 0 26px}
 
     <section class="card">
       <h2>أسئلة مفتوحة</h2>
+      <p class="warn">من فضلك لا تكتب أسماء أو أرقام طلاب أو أي تفاصيل تعرّف بك أو بزملائك.</p>
       <div id="opens"></div>
     </section>
 
@@ -132,7 +134,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:0 0 26px}
   <section class="card" id="done" hidden>
     <div class="tick">✓</div>
     <h2>تم إرسال ردك</h2>
-    <p>شكرًا لمساهمتك. ردك وصل ولا يحمل أي بيانات تدل عليك.</p>
+    <p>شكرًا لمساهمتك. ردك وصل من غير اسم أو بريد إلكتروني.</p>
     <button class="btn ghost" type="button" id="again">إرسال رد آخر</button>
   </section>
 </div>
