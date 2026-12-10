@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d2b4e">
+<title>استبيان تقييم الطالب للمرشد الأكاديمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d2b4e; --navy2:#164a7a; --gold:#c9a227; --cream:#f6f3ea;
+  --ink:#1d2733; --muted:#5d6b7a; --line:#e2ddd0; --ok:#1e7a37; --red:#a5261f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 0 20px;border-bottom:4px solid var(--gold)}
+header .kicker{font-size:13px;letter-spacing:.2px;opacity:.85;margin-bottom:6px}
+header h1{font-size:22px;margin:0;font-weight:900;line-height:1.45}
+main{padding:18px 0 96px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px;box-shadow:0 4px 18px rgba(13,43,78,.05)}
+.card h2{font-size:17px;color:var(--navy);margin:0 0 12px;font-weight:900}
+.card h3{font-size:15px;color:var(--navy);margin:20px 0 10px;font-weight:700;padding-inline-start:10px;border-inline-start:3px solid var(--gold)}
+.card h3:first-of-type{margin-top:6px}
+.intro p{margin:0 0 10px;font-size:14.5px;color:#2b3a49}
+.intro p:last-child{margin-bottom:0}
+.intro .note{background:#fbf7ea;border:1px solid #efe3bd;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#6b5410}
+label.fld{display:block;margin:0 0 14px}
+label.fld > span.lbl{display:block;font-weight:700;color:var(--navy);font-size:14px;margin-bottom:6px}
+label.fld .opt{font-weight:400;color:var(--muted);font-size:12.5px}
+input[type=text],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #c9d2dd;border-radius:11px;padding:11px 13px;outline:none}
+input[type=text]:focus,select:focus,textarea:focus{border-color:var(--navy2);box-shadow:0 0 0 3px rgba(22,74,122,.12)}
+textarea{min-height:76px;resize:vertical;line-height:1.6}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#7b8794 50%),linear-gradient(135deg,#7b8794 50%,transparent 50%);background-position:calc(0% + 18px) 20px,calc(0% + 13px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#f4f7fa;border:1px solid var(--line);border-radius:12px;padding:10px 6px;margin:0 0 16px}
+.legend .li{text-align:center;font-size:10.5px;line-height:1.35;color:var(--muted);font-weight:600}
+.legend .li b{display:block;font-size:13px;color:var(--navy);margin-bottom:2px}
+.q{padding:12px 0;border-top:1px solid #eef1f4}
+.q:first-child{border-top:0;padding-top:4px}
+.qt{display:flex;gap:8px;font-size:14.5px;margin-bottom:8px}
+.qn{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#eef2f7;color:var(--navy);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label{display:flex;align-items:center;justify-content:center;height:42px;cursor:pointer;border-radius:10px}
+.opts label .dot{width:30px;height:30px;border-radius:50%;border:1.5px solid #b9c4d1;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#8a97a5;transition:all .12s}
+.opts input:checked + label .dot{background:var(--navy);border-color:var(--navy);color:#fff;transform:scale(1.06)}
+.opts input:focus-visible + label .dot{box-shadow:0 0 0 3px rgba(22,74,122,.22)}
+.opts label:active .dot{transform:scale(.96)}
+.q.miss{background:#fdf1f0;border-radius:10px;box-shadow:0 0 0 1px #f0c9c5 inset;padding-inline:8px}
+.orow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
+.orow input{position:absolute;opacity:0;width:1px;height:1px}
+.orow label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:6px 2px;font-size:12.5px;font-weight:700;color:var(--navy);background:#fff;border:1.5px solid #c9d2dd;border-radius:11px;cursor:pointer;line-height:1.3}
+.orow input:checked + label{background:var(--navy);border-color:var(--navy);color:#fff}
+.orow input:focus-visible + label{box-shadow:0 0 0 3px rgba(22,74,122,.22)}
+.bar{position:sticky;bottom:0;background:rgba(246,243,234,.96);border-top:1px solid var(--line);padding:10px 0 14px;backdrop-filter:blur(6px)}
+.bar .wrap{display:flex;align-items:center;gap:12px}
+.prog{font-size:12.5px;color:var(--muted);font-weight:600;flex:1 1 auto}
+.prog b{color:var(--navy);font-size:14px}
+.btn{appearance:none;border:0;border-radius:12px;background:var(--navy);color:#fff;font:inherit;font-weight:900;font-size:16px;padding:13px 26px;cursor:pointer;min-height:50px}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid #c9d2dd}
+.msg{color:var(--red);font-weight:700;font-size:14px;margin:10px 0 0;min-height:20px}
+.msg.ok{color:var(--ok)}
+#done{text-align:center;padding:34px 18px}
+#done .tick{width:64px;height:64px;border-radius:50%;background:#e7f6ea;color:var(--ok);font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+#done h2{font-size:20px;color:var(--navy);margin:0 0 8px}
+#done p{color:var(--muted);font-size:14.5px;margin:0 0 18px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:0 0 26px}
+@media(min-width:620px){
+  header h1{font-size:26px}
+  .legend .li{font-size:11.5px}
+  .orow label{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">كلية علوم الرياضة · جامعة طنطا</div>
+    <h1>استبيان تقييم الطالب للمرشد الأكاديمي</h1>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="card intro">
+    <p>يهدف هذا الاستبيان إلى معرفة رأيك في الإرشاد الأكاديمي الذي تحصل عليه، من أجل تحسينه لصالحك ولصالح زملائك.</p>
+    <p class="note">الاستبيان بدون اسم: لا نطلب اسمك ولا أي بيانات تدل عليك، والنتائج تُستخدم في تحسين الإرشاد الأكاديمي فقط.</p>
+  </section>
+
+  <form id="f" novalidate>
+    <section class="card">
+      <h2>بيانات عامة</h2>
+      <label class="fld">
+        <span class="lbl">السنة الدراسية</span>
+        <select id="year" required></select>
+      </label>
+      <label class="fld">
+        <span class="lbl">القسم / التخصص</span>
+        <input type="text" id="dept" required maxlength="80" placeholder="اكتب اسم القسم أو التخصص">
+      </label>
+      <label class="fld" style="margin-bottom:0">
+        <span class="lbl">اسم المرشد الأكاديمي <span class="opt">(اختياري)</span></span>
+        <input type="text" id="advisor" maxlength="120" placeholder="اتركه فارغًا إن أردت">
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>عبارات التقييم</h2>
+      <div class="legend" id="legend"></div>
+      <div id="items"></div>
+    </section>
+
+    <section class="card">
+      <h2>التقييم العام</h2>
+      <div class="qt" style="margin-bottom:10px"><span class="qn">★</span><span>بشكل عام، كيف تقيّم أداء مرشدك الأكاديمي؟</span></div>
+      <div class="orow" id="orow"></div>
+    </section>
+
+    <section class="card">
+      <h2>أسئلة مفتوحة</h2>
+      <div id="opens"></div>
+    </section>
+
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <section class="card" id="done" hidden>
+    <div class="tick">✓</div>
+    <h2>تم إرسال ردك</h2>
+    <p>شكرًا لمساهمتك. ردك وصل ولا يحمل أي بيانات تدل عليك.</p>
+    <button class="btn ghost" type="button" id="again">إرسال رد آخر</button>
+  </section>
+</div>
+</main>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <div class="prog">أجبت على <b id="cnt">٠</b> من <b>١٨</b> عبارة</div>
+    <button class="btn" type="submit" form="f" id="send">إرسال</button>
+  </div>
+</div>
+
+<footer>كلية علوم الرياضة · جامعة طنطا</footer>
+
+<script src="survey.js"></script>
+<script>
+(function () {
+  var SB = 'https://qsaygcxbxpznyylhmdou.supabase.co';
+  var KEY = 'sb_publishable_6VuUvs-uAh1dORIwG9-5zg_hvZiLcgw';
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // legend
+  var lg = document.getElementById('legend');
+  SURVEY.scale.forEach(function (s) {
+    var d = el('div', 'li', '<b>' + ar(s.v) + '</b>' + esc(s.label));
+    lg.appendChild(d);
+  });
+
+  // year options
+  var sel = document.getElementById('year');
+  sel.appendChild(el('option', null, 'اختر…'));
+  sel.options[0].value = '';
+  SURVEY.years.forEach(function (y) { var o = el('option', null, esc(y)); o.value = y; sel.appendChild(o); });
+
+  // statements
+  var box = document.getElementById('items');
+  var n = 0;
+  SURVEY.axes.forEach(function (ax) {
+    box.appendChild(el('h3', null, esc(ax.title)));
+    ax.items.forEach(function (it) {
+      n++;
+      var q = el('div', 'q');
+      q.setAttribute('data-k', it.k);
+      var qt = el('div', 'qt', '<span class="qn">' + ar(n) + '</span><span>' + esc(it.t) + '</span>');
+      q.appendChild(qt);
+      var opts = el('div', 'opts');
+      SURVEY.scale.forEach(function (s) {
+        var id = it.k + '_' + s.v;
+        var inp = document.createElement('input');
+        inp.type = 'radio'; inp.name = it.k; inp.value = s.v; inp.id = id;
+        inp.setAttribute('aria-label', it.t + ' — ' + s.label);
+        var lab = document.createElement('label');
+        lab.setAttribute('for', id);
+        lab.appendChild(el('span', 'dot', ar(s.v)));
+        opts.appendChild(inp); opts.appendChild(lab);
+      });
+      q.appendChild(opts);
+      box.appendChild(q);
+    });
+  });
+
+  // overall
+  var orow = document.getElementById('orow');
+  SURVEY.overall.forEach(function (s) {
+    var id = 'ov_' + s.v;
+    var inp = document.createElement('input');
+    inp.type = 'radio'; inp.name = 'overall'; inp.value = s.v; inp.id = id;
+    var lab = document.createElement('label');
+    lab.setAttribute('for', id); lab.textContent = s.label;
+    orow.appendChild(inp); orow.appendChild(lab);
+  });
+
+  // open questions
+  var ob = document.getElementById('opens');
+  SURVEY.opens.forEach(function (o) {
+    var l = el('label', 'fld');
+    var sp = el('span', 'lbl', esc(o.t) + (o.k === 'open_note' ? ' <span class="opt">(اختياري)</span>' : ''));
+    var ta = document.createElement('textarea');
+    ta.id = o.k; ta.maxLength = 2000; ta.rows = 3;
+    l.appendChild(sp); l.appendChild(ta);
+    ob.appendChild(l);
+  });
+  var lastFld = ob.querySelector('label.fld:last-child');
+  if (lastFld) lastFld.style.marginBottom = '0';
+
+  // progress
+  var cnt = document.getElementById('cnt');
+  function answered() {
+    var c = 0;
+    SURVEY.all.forEach(function (it) { if (document.querySelector('input[name="' + it.k + '"]:checked')) c++; });
+    return c;
+  }
+  function paint() { cnt.textContent = ar(answered()); }
+  document.getElementById('f').addEventListener('change', paint);
+  paint();
+
+  // submit
+  var form = document.getElementById('f');
+  var msg = document.getElementById('msg');
+  var send = document.getElementById('send');
+  var busy = false;
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    msg.className = 'msg';
+    msg.textContent = '';
+
+    var year = document.getElementById('year').value;
+    var dept = document.getElementById('dept').value.trim();
+    var advisor = document.getElementById('advisor').value.trim();
+    var answers = {};
+    var missing = [];
+
+    document.querySelectorAll('.q').forEach(function (q) { q.classList.remove('miss'); });
+
+    SURVEY.all.forEach(function (it) {
+      var c = document.querySelector('input[name="' + it.k + '"]:checked');
+      if (!c) { missing.push(it.k); return; }
+      answers[it.k] = +c.value;
+    });
+
+    if (!year) { msg.textContent = 'اختاري السنة الدراسية أولًا.'; document.getElementById('year').focus(); return; }
+    if (!dept) { msg.textContent = 'اكتبي القسم أو التخصص.'; document.getElementById('dept').focus(); return; }
+    if (missing.length) {
+      missing.forEach(function (k) { var q = document.querySelector('.q[data-k="' + k + '"]'); if (q) q.classList.add('miss'); });
+      msg.textContent = 'باقي ' + ar(missing.length) + ' عبارة من غير إجابة. من فضلك أجب على كل العبارات.';
+      var first = document.querySelector('.q.miss');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var ov = document.querySelector('input[name="overall"]:checked');
+    if (!ov) { msg.textContent = 'اختاري التقييم العام.'; document.getElementById('orow').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+
+    busy = true; send.disabled = true; send.textContent = 'جارٍ الإرسال…';
+
+    var body = {
+      p_year: year, p_dept: dept, p_advisor: advisor || null,
+      p_answers: answers, p_overall: +ov.value,
+      p_best: document.getElementById('open_best').value.trim() || null,
+      p_improve: document.getElementById('open_improve').value.trim() || null,
+      p_suggest: document.getElementById('open_suggest').value.trim() || null,
+      p_note: document.getElementById('open_note').value.trim() || null
+    };
+
+    fetch(SB + '/rest/v1/rpc/adv_submit', {
+      method: 'POST',
+      headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error(t || 'error'); });
+      return r.json();
+    }).then(function () {
+      busy = false; send.disabled = false; send.textContent = 'إرسال';
+      form.hidden = true;
+      document.getElementById('bar').hidden = true;
+      document.getElementById('done').hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }).catch(function (e) {
+      busy = false; send.disabled = false; send.textContent = 'إرسال';
+      msg.className = 'msg';
+      msg.textContent = 'تعذر إرسال الرد. تأكد من اتصال الإنترنت وحاول مرة أخرى.';
+    });
+  });
+
+  document.getElementById('again').addEventListener('click', function () {
+    form.reset();
+    document.querySelectorAll('.q').forEach(function (q) { q.classList.remove('miss'); });
+    paint();
+    msg.textContent = '';
+    document.getElementById('done').hidden = true;
+    form.hidden = false;
+    document.getElementById('bar').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
